@@ -1,0 +1,26 @@
+<odoo>
+    <record id="sale_order_form_inherit" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.contact.number</field>
+
+        <field name="model">sale.order</field>
+
+        <field name="inherit_id" ref="sale.view_order_form"/>
+
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="contact_number" placeholder = "Enter Phone Number" />
+                <field name="customer_email" placeholder = "Enter email" />
+            </xpath>
+            <xpath expr = "//field[@name ='date_order']" position= "after">
+                <field name="order_Date"/>
+                <field name="customer_phone" placeholder = "Enter Phone Number" />
+            </xpath>
+        </field>
+
+
+
+
+
+
+    </record>
+</odoo> 

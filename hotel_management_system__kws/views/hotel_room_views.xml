@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Hotel Room  Tree Views -->
+    <record id="view_hotel_room_tree"
+            model="ir.ui.view">
+        <field name="name">hotel.room.tree.view</field>
+        <field name="model">hotel.room</field>
+        <field name="arch"
+               type="xml">
+            <tree>
+                <field name="name" />
+                <field name="floor_name_hotel" />
+            </tree>
+        </field>
+    </record>
+    <!-- Hotel Room Form Views -->
+    <record id="view_hotel_room_form"
+            model="ir.ui.view">
+        <field name="name">hotel.room.form.view</field>
+        <field name="model">hotel.room</field>
+        <field name="arch"
+               type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="Amenity"
+                                   widget="many2many_tags" />
+                        </group>
+                        <group>
+                            <field name="floor_name_hotel"
+                                   options="{'no_create': True, 'no_open': True}" />
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" />
+                    <field name="message_ids" />
+                    <field name="activity_ids" />
+                </div>
+            </form>
+        </field>
+    </record>
+    <!-- room Menu Action -->
+    <record id="action_hotel_room_menu"
+            model="ir.actions.act_window">
+        <field name="name">Hotel Rooms</field>
+        <field name="res_model">hotel.room</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- room Menu -->
+    <menuitem id="hotel_room_menu"
+              name="Rooms"
+              parent="hotel_config_menu"
+              action="action_hotel_room_menu" />
+    <menuitem id="hotel_room_menu2"
+              name="Rooms"
+              parent="sale.product_menu_catalog"
+              action="action_hotel_room_menu" />
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- main Menu -->
+    <menuitem id="hotel_management_root_menu"
+              web_icon="hotel_management_system__kws,static/description/image.png"
+              name="Hotel KWS"
+              sequence="10" />
+    <!-- submenu: Hotel Management -->
+    <menuitem id="hotel_config_menu"
+              name="Configuration"
+              parent="hotel_management_root_menu"
+              sequence="10" />
+</odoo>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Hotel Amenity  Tree Views -->
+    <record id="view_hotel_amenity_tree"
+            model="ir.ui.view">
+        <field name="name">hotel.amenity.tree.view</field>
+        <field name="model">hotel.amenity</field>
+        <field name="arch"
+               type="xml">
+            <tree>
+                <field name="name" />
+            </tree>
+        </field>
+    </record>
+    <!-- Hotel Amenity Form Views -->
+    <record id="view_hotel_amenity_form"
+            model="ir.ui.view">
+        <field name="name">hotel.amenity.form.view</field>
+        <field name="model">hotel.amenity</field>
+        <field name="arch"
+               type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                        </group>
+                        <group />
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" />
+                    <field name="message_ids" />
+                    <field name="activity_ids" />
+                </div>
+            </form>
+        </field>
+    </record>
+    <!-- amenity Menu Action -->
+    <record id="action_hotel_amenity_menu"
+            model="ir.actions.act_window">
+        <field name="name">Hotel Amenities</field>
+        <field name="res_model">hotel.amenity</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- amenity Menu -->
+    <menuitem id="hotel_amenity_menu"
+              name="Amenitys"
+              parent="hotel_config_menu"
+              action="action_hotel_amenity_menu" />
+</odoo>
